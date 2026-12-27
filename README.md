@@ -82,31 +82,13 @@ Your browser should open **[http://127.0.0.1:8765](http://127.0.0.1:8765)**. If 
 > [!WARNING]
 > Run only code you trust. Solutions run directly on your computer with your account's permissions. Keep the server local, use a regular user account, and avoid exposing it to the internet.
 
-## Your first solution
+## Practice with Missing Number
 
-![LoopLab showing a problem on the left, a Java solution on the right, and a failed test with expected and actual values below the editor](docs/practice.png)
+Open **Problems → Missing Number** and choose Java or Python. Click **Run** to check your test cases, then **Submit** to try the full set. Review previous attempts in **Submissions**.
 
-**See the red test?** The sample code returns 5 for `[5, 5, 3, 2]`. Both 5s count as the same value, so the second-largest distinct number is **3**.
+![Estimated time complexity for the Missing Number Java solution](docs/complexity.png)
 
-1. Open **Problems → Second Largest Element** and select **Python** beside **Code**.
-2. Replace the editor contents with this solution. The exercise guarantees at least two distinct values.
-
-```python
-class Solution:
-    def secondLargest(self, nums):
-        largest = max(nums)
-        return max(value for value in nums if value != largest)
-```
-
-3. Click **Run** or press **Ctrl+Enter** on Windows/Linux or **Cmd+Enter** on Mac. Expand a result to compare your answer with the expected value.
-4. Under **Test cases**, click **+** and try `[-8, -2, -2, -5]`. The answer should be **-5**.
-5. Click **Submit** to check the original examples and additional tests. Your edited cases only affect **Run**. Revisit past attempts in **Submissions**.
-
-### Understand how your solution grows
-
-![Complexity panel showing O(n log n) for the original sorting approach and a duplicate-value hint](docs/complexity.png)
-
-The original Java example sorts the array, which typically takes **O(n log n)** time. The Python solution above scans the list twice. Double the input and it does roughly twice the work, so its time complexity is **O(n)**.
+The Java solution shown above sorts the array before scanning it for a gap. Sorting typically takes **O(n log n)** time and accounts for most of the work as the array grows.
 
 The **Complexity** tab estimates growth from patterns in your code. It can miss helper functions, recursion, or unusual loop bounds. **Results** shows actual elapsed time, including startup and compilation.
 

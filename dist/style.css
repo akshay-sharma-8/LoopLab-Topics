@@ -189,21 +189,13 @@ dialog.wide{width:min(94vw,680px);padding:23px;scrollbar-width:thin;scrollbar-co
 @media(max-width:580px){.packGrid{grid-template-columns:1fr}.pack{padding:8px 10px}.manage button{padding:0 8px;font-size:.8rem}dialog.wide{padding:15px}.examples{gap:6px}.filters,.pair{grid-template-columns:1fr}.questionForm input,.questionForm select.pref,.questionForm textarea{font-size:1rem}.arrows{gap:0}.brand{gap:5px}.qrow{gap:6px}}
 @media(max-width:360px){.arrows{display:none}}
 /* Practice workspace */
-:root{--base:#080d16;--panel:#101724;--bar:#151e2d;--soft:#1b2739;--hover:#25354c;--line:#253349;--green:#58edca;--tint:#103831;--ink:#06231e;--muted:#9daec6;--text:#cdd9eb;--blue:#88baff;--gap:14px}
-body.light{--green:#00765f;--tint:#dcf7ef;--ink:white}
-body{background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--green) 6%,transparent),transparent 47%),var(--base)}
+:root{--gap:14px}
 .online :is(#terminal,#toTerminal,#history){display:none}
-.panel{border-radius:16px;box-shadow:0 7px 22px #03081712}
-.primary{box-shadow:0 3px 18px #48efca1c}
+.panel{border-radius:16px}
 .brand{letter-spacing:-.045em}
-.bar{background:linear-gradient(105deg,var(--bar),var(--panel))}
-.tab.active,.tab.active svg,.label svg{color:var(--green)}
-.tab.active:after{box-shadow:0 -3px 12px color-mix(in srgb,var(--green) 42%,transparent)}
-#body{background:linear-gradient(155deg,color-mix(in srgb,var(--blue) 6%,transparent),transparent 215px)}
 h1{font-weight:720}
-h3{color:var(--blue)}
-.example{background:linear-gradient(120deg,var(--bar),color-mix(in srgb,var(--blue) 4%,var(--panel)));border-radius:13px}
-.status{border-top:1px solid var(--line);padding:5px 14px;background:var(--bar)}
+.example{border-radius:13px}
+.status{border-top:1px solid var(--line);padding:5px 14px}
 #metric{font:600 12px var(--mono);min-height:25px;color:var(--green);background:var(--tint)}
 #memo{resize:vertical;width:100%;margin:16px 0;padding:16px;color:var(--fg);background:var(--base);border:1px solid var(--line);border-radius:10px;font:inherit;line-height:1.6}
 #noteState,.caveat,.growth div{color:var(--muted);font-size:12px;line-height:1.55}

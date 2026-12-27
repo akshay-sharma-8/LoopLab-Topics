@@ -212,3 +212,10 @@ h1{font-weight:720}
 @media(min-width:821px){.online .workspace:not(.collapsed){grid-template-rows:minmax(180px,1fr) var(--gap) minmax(240px,var(--bottom,40%))}}
 @media(max-width:1050px){.tests .tab svg,#problem .tab svg{display:none}.status #spaces{display:none}}
 @media(max-width:620px){.report{grid-template-columns:1fr;gap:10px}.growth svg{height:64px}.tests .bar{gap:10px}.tests .tab{font-size:12px}.tests #fold{padding:0 2px}.status{gap:5px}.status #pos{display:none}.controls button{font-size:13px;padding:0 9px}.controls{gap:5px}#problem .bar{gap:12px}}
+.download{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:var(--tint);color:var(--green);font-size:13px;font-weight:620;text-decoration:none;border-radius:8px;padding:8px 10px}
+.download:hover{filter:brightness(1.12)}
+.getLocal{display:flex;align-items:center;gap:16px;margin:12px 0;font-size:13px}
+.getLocal a:last-child{color:var(--blue)}
+body:not(.online) header .download{display:none}
+@media(max-width:1150px){header .download span{display:none}}
+@media(max-width:420px){.online #clock{display:none}.right .download{padding:6px}}

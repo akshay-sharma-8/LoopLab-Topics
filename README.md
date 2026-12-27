@@ -2,12 +2,19 @@
 
 A local practice workspace for 10 array problems, 21 optional exercises and your own questions. Everything in the browser, including fonts, the editor and icons, is bundled in this folder.
 
-## Start on macOS
+## [Download LoopLab ZIP](https://github.com/akshay-sharma-8/LoopLab-Local/archive/refs/heads/main.zip)
 
-1. Extract the whole ZIP. Open Terminal in the LoopLab-Topics folder.
-2. Check that `python3 --version` reports 3.9 or later. For Java use a full JDK 17 or newer, preferably JDK 21, with `java --version` available in Terminal. Python exercises work without Java.
-3. Run `python3 server.py`. You can also run `bash Start.command`. No pip or npm install is required.
-4. Your browser should open http://127.0.0.1:8765 automatically. Keep Terminal open. Press Control+C to stop.
+1. Extract the whole ZIP and open the extracted folder. No Git, npm or pip installation is needed.
+2. Install Python 3.9 or newer. For Java exercises also install a full JDK 17 or newer with `java` on your PATH.
+3. Start LoopLab from the extracted folder.
+
+| System | Start |
+| --- | --- |
+| macOS | Run `bash Start.command` in Terminal |
+| Windows | Double-click `Start.bat` or run `py -3 server.py` |
+| Linux | Run `python3 server.py` |
+
+Open http://127.0.0.1:8765 if the browser doesn't open automatically. Keep the terminal open and press Ctrl+C to stop. Only run code you trust. Submissions run on your computer.
 
 If port 8765 is busy, use `python3 server.py --port 8787`. Use `--no-browser` to prevent automatic opening. Always open the local server address, not index.html. On Linux the same Python command works.
 
@@ -51,7 +58,7 @@ Pack selections and custom questions persist in `~/.looplab/questions.db`. Back 
 
 ## Practice
 
-- Click **Problems** to choose an exercise. The first Java draft is your previous Second Largest Element attempt. It deliberately retains the duplicate-maximum bug for practice. The reset control gives you a blank starter.
+- Click **Problems** to choose an exercise. The first Java draft is a sample Second Largest Element attempt. It deliberately retains the duplicate-maximum bug for practice. The reset control gives you a blank starter.
 - Pick Java or Python next to **Code**. Keep the supplied Solution class and method signature. You may add helpers. Do not add a package or a main method. Use return values, except for the in-place exercises, where you modify nums directly. Printing goes to Console in Results.
 - **+** adds a case. Enter a JSON integer array like `[5, 5, 3, 2]` and a separate target or k when requested. For built-in packs, expected outputs are computed automatically. On your own questions, enter the expected output for each new test. You can edit the examples, restore each example, or delete added cases. Each exercise supports up to 15 cases and each array supports up to 500 signed 32-bit integers.
 - **Run** (Cmd+Enter or Ctrl+Enter) tests all current cases. **Submit** checks the original examples plus extra edge cases, independent of your edits. Expand each result for inputs, expected answers and actual answers. Time includes startup and compilation. The tests check outputs only. They do not enforce time complexity, memory complexity or algorithm restrictions.

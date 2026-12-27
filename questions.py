@@ -6,7 +6,7 @@ from pathlib import Path
 from packs import PACKS,INDEX,check_value,packed
 from problems import check,catalog as base_catalog
 
-DB=Path(os.getenv('LOOPLAB_HOME',str(Path.home()/'.looplab')))/'questions.db'
+DB=Path(os.getenv('LOOPLAB_HOME',('/tmp/looplab' if os.getenv('VERCEL') or os.getenv('LOOPLAB_PUBLIC') else str(Path.home()/'.looplab'))))/'questions.db'
 
 def connect():
     DB.parent.mkdir(mode=0o700,parents=True,exist_ok=True)

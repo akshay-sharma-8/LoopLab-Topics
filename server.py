@@ -113,7 +113,10 @@ def run_program(lang,src,i,tests,p):
             rows.append(dict(t,actual=actual,passed=passed,error=err))
         return dict(rows=rows,elapsed=ms,console=console[:4000])
 
-def process(data):
+def process(data, *, hosted=False):
+    if hosted or os.getenv('LOOPLAB_PUBLIC') or os.getenv('RENDER') or os.getenv('VERCEL'):
+        if data.get('action') != 'check':
+            return dict(error='Run LoopLab locally to execute code or change the question library.')
     if data.get('action') in ('install','create'):return manage(data)
     i=data.get('id')
     all_items=problems+library()

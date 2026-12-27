@@ -232,4 +232,10 @@ async function run(submit){
 }
 $('cases').onclick=()=>viewTests('cases');$('results').onclick=()=>viewTests('results');
 $('run').onclick=()=>run(false);$('submit').onclick=()=>run(true);
-fetch('/api/session').then(r=>r.json()).then(data=>{sync(data);init()}).catch(e=>{$('body').innerHTML='<p>Open LoopLab through the local Python server. Refresh if the server was restarted.</p><pre>'+esc(e.message)+'</pre>'});
+fetch('/api/session').then(r=>r.json()).then(data=>{sync(data);init()
+if (!['localhost','127.0.0.1'].includes(location.hostname)) {
+  const notice=document.createElement('div')
+  notice.textContent='Online preview · Run LoopLab locally to execute code or change the question library.'
+  notice.style.cssText='background:#17344a;color:white;text-align:center;padding:5px;font:13px sans-serif'
+  document.body.prepend(notice)
+}}).catch(e=>{$('body').innerHTML='<p>Open LoopLab through the local Python server. Refresh if the server was restarted.</p><pre>'+esc(e.message)+'</pre>'});

@@ -39,7 +39,7 @@ def run():
         data = request.get_json(silent=False)
         if not isinstance(data, dict):
             return json_response(dict(error="Invalid request."), 200)
-        out = process(data)
+        out = process(data, hosted=True)
     except (ValueError, TypeError, RecursionError, OSError, OverflowError, sqlite3.Error) as exc:
         out = dict(error=str(exc)[:4000])
     finally:

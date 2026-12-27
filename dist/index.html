@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LoopLab · Coding practice</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="vendor/codemirror.css"><link rel="stylesheet" href="style.css">
-<script defer src="vendor/editor.js"></script><script defer src="icons.js"></script><script defer src="bank.js"></script><script defer src="app.js"></script>
+<script defer src="vendor/editor.js"></script><script defer src="icons.js"></script><script defer src="bank.js"></script><script defer src="analysis.js"></script><script defer src="app.js"></script>
 </head>
 <body>
 <header>
@@ -32,7 +32,7 @@
 <div class="bar">
 <button id="desc" class="tab active"><i data-i="FileText"></i>Description</button>
 <button id="history" class="tab"><i data-i="History"></i>Submissions</button>
-<button id="bookmark" class="end" title="Bookmark problem"><i data-i="Bookmark"></i></button>
+<button id="notes" class="tab"><i data-i="FileText"></i>Notes</button><button id="bookmark" class="end" title="Bookmark problem"><i data-i="Bookmark"></i></button>
 </div>
 <div id="body" class="scroll"><p>Loading problems…</p></div>
 </section>
@@ -45,12 +45,12 @@
 <div class="end group tools"><button id="reset" title="Reset starter code"><i data-i="RotateCcw"></i></button><button id="copy" title="Copy code"><i data-i="Copy"></i></button><button id="focus" title="Toggle editor focus"><i data-i="Maximize"></i></button></div>
 </div>
 <div id="edit"></div>
-<div class="status"><span id="save">Local draft</span><span id="pos">Ln 1, Col 1</span><span id="spaces">Spaces: 4</span></div>
+<div class="status"><span id="save">Local draft</span><button id="metric" title="Estimated time complexity">Estimate</button><span id="pos">Ln 1, Col 1</span><span id="spaces">Spaces: 4</span></div>
 </section>
 <div id="horizontal" class="split" title="Drag to resize"></div>
 <section class="panel tests">
 <div class="bar">
-<button id="cases" class="tab active"><i data-i="SquareCheckBig"></i>Test cases</button>
+<button id="analysis" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M6 17Q16 17 20 4"/></svg>Complexity</button><button id="cases" class="tab active"><i data-i="SquareCheckBig"></i>Test cases</button>
 <button id="results" class="tab"><i data-i="SquareTerminal"></i>Results</button>
 <button class="end" id="fold" title="Collapse or expand tests"><i data-i="ChevronDown"></i></button>
 </div>

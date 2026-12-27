@@ -42,7 +42,7 @@ function init(){
  settings();
  new ResizeObserver(()=>editor.refresh()).observe($('edit'));
  editor.on('cursorActivity',()=>{let c=editor.getCursor();$('pos').textContent='Ln '+(c.line+1)+', Col '+(c.ch+1)});
- editor.on('change',()=>{if(!loading){
+ editor.on('change',()=>{if(!loading){clearTimeout(delay);delay=setTimeout(analyze,250);
  $('save').innerHTML=save(key(),editor.getValue())?icon('CheckCheck')+'Saved locally':'Unsaved';
  if(output){output=null;if(tab==='results')viewTests('cases')}
  }});
@@ -60,7 +60,7 @@ function openProblem(n){
  const code=read(key(),draft());editor.setValue(code);editor.clearHistory();editor.scrollTo(0,0);loading=false;
  $('save').innerHTML=read(key(),null)!==null?icon('CheckCheck')+'Saved locally':(id===0&&lang==='java'?'Previous attempt':'Starter code');
  document.title=p.title+' · LoopLab';
- renderSide('desc');viewTests('cases');
+ renderSide('desc');viewTests(hosted?'analysis':'cases');analyze();
 }
 function arrayInfo(t){
  return nameOf(p)+' = '+fmt(t.nums)+(p.param?', '+p.param+' = '+t.arg:'')
@@ -179,8 +179,10 @@ function updateExpected(){
 }
 function viewTests(which){
  tab=which;fold(false);
- for(const t of ['cases','results'])$(t).classList.toggle('active',t===tab);
+ for(const t of ['analysis','cases','results'])$(t).classList.toggle('active',t===tab);
  const box=$('test');box.scrollTop=0;
+ if(tab==='analysis'){analyze();return}
+ if(tab==='results'&&hosted){box.innerHTML='<div class="setup"><b>Run and submit locally</b><p>This online editor estimates complexity without executing your code. Export your solution, start LoopLab with <code>python3 server.py</code> in the project folder, then paste your code into the local editor. You can also add questions there.</p></div>';return}
  if(tab==='results'){showResults();return}
  const t=tests[idx];
  box.innerHTML='<div class="casebar">'+tests.map((x,n)=>'<button class="'+(idx===n?'selected':'')+'" data-case="'+n+'">Case '+(n+1)+'</button>').join('')+'<button class="add" id="add" title="Add test case" aria-label="Add test case">'+icon('Plus')+'</button>'+(idx>=p.samples.length?'<button id="remove" class="end" aria-label="Delete test case" title="Delete case">'+icon('Trash2')+'</button>':'<button id="restoreCase" class="end" aria-label="Restore example" title="Restore example">'+icon('RotateCcw')+'</button>')+'</div>'+
@@ -206,6 +208,7 @@ function showResults(){
 }
 async function run(submit){
  if(busy||!editor)return;
+ if(hosted)return $('submit').click();
  let cases=[];
  if(!submit)for(const [n,t] of tests.entries()){
  try{cases.push(parse(t))}catch(e){idx=n;viewTests('cases');toast('Case '+(n+1)+' · '+e.message);return}
@@ -232,10 +235,47 @@ async function run(submit){
 }
 $('cases').onclick=()=>viewTests('cases');$('results').onclick=()=>viewTests('results');
 $('run').onclick=()=>run(false);$('submit').onclick=()=>run(true);
-fetch('/api/session').then(r=>r.json()).then(data=>{sync(data);init()
-if (!['localhost','127.0.0.1'].includes(location.hostname)) {
-  const notice=document.createElement('div')
-  notice.textContent='Online preview · Run LoopLab locally to execute code or change the question library.'
-  notice.style.cssText='background:#17344a;color:white;text-align:center;padding:5px;font:13px sans-serif'
-  document.body.prepend(notice)
-}}).catch(e=>{$('body').innerHTML='<p>Open LoopLab through the local Python server. Refresh if the server was restarted.</p><pre>'+esc(e.message)+'</pre>'});
+const hosted=!['localhost','127.0.0.1'].includes(location.hostname);
+let delay;
+function analyze(){
+ const src=editor.getValue();
+ const result=estimate(src,lang,p.method);
+ $('metric').textContent=result.time||'Estimate';
+ if(tab!=='analysis')return;
+ const {time,degree,log,reason}=result;
+ const curve=n=>Math.pow(n,degree)*(log?Math.log2(n):1);
+ const points=time?Array.from({length:80},(_,i)=>[i*3,78-70*curve(i+1)/curve(80)].join(',')).join(' '):'';
+ const chart=time?'<div class="growth"><svg viewBox="0 0 240 86" role="img" aria-label="Relative work as input grows from 1 to 80"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".38"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="M0 8H240M0 43H240M0 78H240" stroke="currentColor" opacity=".18" stroke-dasharray="3 4"/><polygon points="0,82 '+points+' 237,82" fill="url(#fill)"/><polyline fill="none" stroke="currentColor" stroke-width="2.5" points="'+points+'"/><circle cx="237" cy="8" r="3" fill="currentColor"/></svg><div>Input size <span>1 → 80</span></div></div>':'';
+ const tip=id===0&&/nums\s*\[\s*nums.length\s*-\s*2\s*\]/.test(src)?'<aside><b>Edge case</b> Try [5, 5, 3, 2]. The second distinct value is 3. Track two distinct maxima in one pass.</aside>':'';
+ $('test').innerHTML='<div class="report"><div><small>ESTIMATED TIME</small><strong>'+(time||'Unknown')+'</strong><p>'+reason+'</p></div>'+chart+'</div>'+tip+'<div class="caveat">Pattern estimate only · n is input size. Loop bounds, library calls and recursion can change the result.</div>';
+}
+function notes(){
+ modal('My notes','<p></p><textarea id="memo" rows="8" placeholder="Record your approach, edge cases or a better solution…"></textarea><small id="noteState">Private to this browser · Saved per problem</small>');
+ $('modalBody').querySelector('p').textContent=p.title;
+ const key='notes-'+p.method;
+ $('memo').value=read(key,'');
+ $('memo').oninput=()=>{$('noteState').textContent=save(key,$('memo').value)?'Saved in this browser':'Unable to save'};
+ $('memo').focus();
+}
+$('analysis').onclick=$('metric').onclick=()=>viewTests('analysis');
+$('notes').onclick=notes;
+if(hosted){
+ document.body.classList.add('online');
+ $('run').innerHTML=icon('FileText')+'Export';
+ $('submit').innerHTML=icon('CodeXml')+'Analyze';
+ for(const name of ['run','submit']){
+  const button=$(name);
+  button.title=name==='run'?'Download solution file':'Estimate time complexity (Ctrl or Cmd + Enter)';
+  button.setAttribute('aria-label',button.title);
+ }
+ $('run').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([editor.getValue()],{type:'text/plain'}));
+  link.download=lang==='java'?'Solution.java':'solution.py';
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ };
+ $('submit').onclick=()=>{viewTests('analysis');$('test').scrollIntoView({block:'nearest'})};
+ $('results').innerHTML=icon('SquareTerminal')+'Local setup';
+}
+
+fetch('/api/session').then(r=>r.json()).then(data=>{sync(data);init()}).catch(e=>{$('body').innerHTML='<p>Open LoopLab through the local Python server. Refresh if the server was restarted.</p><pre>'+esc(e.message)+'</pre>'});

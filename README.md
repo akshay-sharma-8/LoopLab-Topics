@@ -12,9 +12,7 @@
 
 Pick a coding problem, write a solution, and see exactly which inputs break it. LoopLab starts with **10 array problems**. Add 21 more exercises for free, or create your own.
 
-![LoopLab showing a problem on the left, a Java solution on the right, and a failed test with expected and actual values below the editor](docs/practice.png)
-
-**See the red test?** The sample code returns 5 for `[5, 5, 3, 2]`. Both 5s count as the same value, so the second-largest distinct number is **3**. [Try fixing it below](#your-first-solution).
+![Missing Number solved in Java with all three test cases passing and an estimated time complexity of O(n log n)](docs/missing-number.png)
 
 | What you can do | Online editor | Local app |
 | --- | :---: | :---: |
@@ -85,6 +83,10 @@ Your browser should open **[http://127.0.0.1:8765](http://127.0.0.1:8765)**. If 
 > Run only code you trust. Solutions run directly on your computer with your account's permissions. Keep the server local, use a regular user account, and avoid exposing it to the internet.
 
 ## Your first solution
+
+![LoopLab showing a problem on the left, a Java solution on the right, and a failed test with expected and actual values below the editor](docs/practice.png)
+
+**See the red test?** The sample code returns 5 for `[5, 5, 3, 2]`. Both 5s count as the same value, so the second-largest distinct number is **3**.
 
 1. Open **Problems → Second Largest Element** and select **Python** beside **Code**.
 2. Replace the editor contents with this solution. The exercise guarantees at least two distinct values.

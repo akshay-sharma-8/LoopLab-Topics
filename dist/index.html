@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopLab · Coding practice</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="vendor/codemirror.css"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/editor.js"></script><script defer src="icons.js"></script><script defer src="bank.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="group left">
+<div class="brand"><img src="mark.svg" width="34" alt="">LoopLab</div>
+<div class="sep"></div>
+<button id="list" class="sub"><i data-i="List"></i> Problems</button>
+<button id="terminal" title="Question terminal" aria-label="Question terminal"><i data-i="SquareTerminal"></i><span> Add</span></button>
+<div class="group arrows"><button id="prev" title="Previous problem"><i data-i="ChevronLeft"></i></button><button id="next" title="Next problem"><i data-i="ChevronRight"></i></button></div>
+</div>
+<div class="group controls">
+<button id="run" class="secondary" title="Run your test cases (Ctrl or Cmd + Enter)"><i data-i="Play"></i>Run</button>
+<button id="submit" class="primary" title="Check the full practice suite"><i data-i="CloudUpload"></i>Submit</button>
+</div>
+<div class="group right">
+<button id="clock" title="Start or pause stopwatch"><i data-i="Timer"></i><span id="time">00:00</span></button>
+<div class="sep"></div>
+<button id="theme" title="Toggle light and dark mode"><i data-i="Sun"></i></button>
+<button id="settings" title="Editor settings"><i data-i="Settings"></i></button>
+<button id="profile" title="My progress">AS</button>
+</div>
+</header>
+<main>
+<section id="problem" class="panel">
+<div class="bar">
+<button id="desc" class="tab active"><i data-i="FileText"></i>Description</button>
+<button id="history" class="tab"><i data-i="History"></i>Submissions</button>
+<button id="bookmark" class="end" title="Bookmark problem"><i data-i="Bookmark"></i></button>
+</div>
+<div id="body" class="scroll"><p>Loading problems…</p></div>
+</section>
+<div id="vertical" class="split" title="Drag to resize"></div>
+<div class="workspace">
+<section class="panel editor">
+<div class="bar">
+<div class="label"><i data-i="CodeXml"></i>Code</div><div class="sep"></div>
+<label class="language"><span id="langIcon"></span><select id="lang" aria-label="Language"><option value="java">Java</option><option value="python">Python</option></select><i data-i="ChevronDown"></i></label>
+<div class="end group tools"><button id="reset" title="Reset starter code"><i data-i="RotateCcw"></i></button><button id="copy" title="Copy code"><i data-i="Copy"></i></button><button id="focus" title="Toggle editor focus"><i data-i="Maximize"></i></button></div>
+</div>
+<div id="edit"></div>
+<div class="status"><span id="save">Local draft</span><span id="pos">Ln 1, Col 1</span><span id="spaces">Spaces: 4</span></div>
+</section>
+<div id="horizontal" class="split" title="Drag to resize"></div>
+<section class="panel tests">
+<div class="bar">
+<button id="cases" class="tab active"><i data-i="SquareCheckBig"></i>Test cases</button>
+<button id="results" class="tab"><i data-i="SquareTerminal"></i>Results</button>
+<button class="end" id="fold" title="Collapse or expand tests"><i data-i="ChevronDown"></i></button>
+</div>
+<div id="test" class="scroll"></div>
+</section>
+</div>
+</main>
+<dialog id="dialog"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close" title="Close"><i data-i="X"></i></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

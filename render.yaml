@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: looplab
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: LOOPLAB_PUBLIC=1 python3 server.py --no-browser
+    healthCheckPath: /api/session

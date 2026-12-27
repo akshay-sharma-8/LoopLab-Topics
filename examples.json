@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Count Even Numbers",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Count how many integers in nums are divisible by 2. Include zero.",
+    "input": "array",
+    "output": "int",
+    "hint": "Use the remainder operator.",
+    "tests": [
+      {"input": [1, 4, 6, 7], "expected": 2},
+      {"input": [], "expected": 0},
+      {"input": [-2, 0, 3], "expected": 2},
+      {"input": [5, 9], "expected": 0}
+    ]
+  }
+]
